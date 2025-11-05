@@ -1,0 +1,36 @@
+{
+    "name": "Debian",
+    "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "24"
+        },
+        "ghcr.io/devcontainers-extra/features/haskell:2": {
+            "installHLS": true,
+            "downgradeGhcToSupportHls": false,
+            "installStack": false,
+            "installStackGHCupHook": false,
+            "adjustBash": true,
+            "ghcVersion": "9.12.2",
+            "cabalVersion": "3.14.2.0",
+            "globalPackages": "",
+            "globalLibraries": ""
+        }
+    },
+    "postCreateCommand": "npm install -g @anthropic-ai/claude-code",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "haskell.haskell"
+            ],
+            "settings": {
+                "haskell.plugin.fourmolu.config.external": false,
+                "haskell.formattingProvider": "fourmolu",
+                "editor.fontFamily": "'Hasklig', 'Droid Sans Mono', 'monospace', monospace",
+                "editor.fontLigatures": true,
+                "files.trimTrailingWhitespace": true
+            }
+        }
+    }
+}
+
